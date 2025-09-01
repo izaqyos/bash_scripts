@@ -1,0 +1,28 @@
+$ create-empty-vault.sh --size 800 --output /Volumes/YosiBackup2TB/.swap1
+Warning: Output path '/Volumes/YosiBackup2TB/.swap1' does not end with .sparsebundle. Appending it.
+Please enter a password for the new encrypted image '.swap1'.
+Password: 
+Confirm Password: 
+Password confirmed.
+
+-----------------------------------------------------
+ Parameters Summary:
+   Image Max Size:   800 GB
+   Output Image:     /Volumes/YosiBackup2TB/.swap1.sparsebundle
+   Volume Name:      .swap1
+   Encryption:       AES-256
+   Initial Content:  Empty
+-----------------------------------------------------
+Proceed with empty image creation? (y/N): y
+Creating empty encrypted sparse bundle image...
+created: /Volumes/YosiBackup2TB/.swap1.sparsebundle
+Empty disk image created successfully: /Volumes/YosiBackup2TB/.swap1.sparsebundle
+You can now attach it using: hdiutil attach '/Volumes/YosiBackup2TB/.swap1.sparsebundle'
+$  hdiutil attach '/Volumes/YosiBackup2TB/.swap1.sparsebundle'
+Enter password to access ".swap1.sparsebundle": 
+/dev/disk4          	GUID_partition_scheme          	
+/dev/disk4s1        	EFI                            	
+/dev/disk4s2        	Apple_APFS                     	
+/dev/disk5          	EF57347C-0000-11AA-AA11-0030654	
+/dev/disk5s1        	41504653-0000-11AA-AA11-0030654	/Volumes/.swap1
+$ hdiutil detach /Volumes/.swap1
