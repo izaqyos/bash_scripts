@@ -110,20 +110,17 @@ if [[ -z "$pattern" ]]; then
   exit 1
 fi
 
-# Repository data
-repo_data=(
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-  "example-repo, https://git.example.com/org/example-repo, $HOME/git/example-repo"
-)
+# Repository data: one "name, url, local_path" entry per line, read from
+# $REPO_LIST_FILE (default: ~/.search_git_repos.list, kept outside this repo)
+repo_data=()
+REPO_LIST_FILE="${REPO_LIST_FILE:-$HOME/.search_git_repos.list}"
+if [[ ! -f "$REPO_LIST_FILE" ]]; then
+  echo "Repo list not found: $REPO_LIST_FILE (format: name, url, local_path)"
+  exit 1
+fi
+while IFS= read -r line; do
+  [[ -n "$line" && "$line" != \#* ]] && repo_data+=("$line")
+done < "$REPO_LIST_FILE"
 
 # Iterate through the repositories and search for the pattern
 for repo_entry in "${repo_data[@]}"; do
